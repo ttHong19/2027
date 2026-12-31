@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Năm Mới 2027 - Hồ Gươm & Gieo Quẻ</title>
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAZElEQVR4nO2WQQoAIAgE5/+fHg8RQYtu1C4G5cZ1Z2YAAADgY0RE0R6Z2R3A3B8A9g4g7g8g7g8g7g8g7g8g7g8g7g8g7g8g7g8g7g8g7g8g7g8g7g8g7g8g7g8g7g8g7g/4B/MA1gY1v83gAAAABJRU5ErkJggg==">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        const fontLink = document.createElement('link');
+        fontLink.rel = 'stylesheet';
+        fontLink.href = 'https://' + 'https://googleapis.com';
+        document.head.appendChild(fontLink);
+
+        const im = document.createElement('script');
+        im.type = 'importmap';
+        const base = 'https://' + 'cdn.jsdelivr.net/npm/three@0.160.0/';
+        im.textContent = JSON.stringify({
+            imports: {
+                "three": base + "build/three.module.js",
+                "three/addons/": base + "examples/jsm/"
+            }
+        });
+        document.head.appendChild(im);
+    </script>
+</head>
+<body>
+    <canvas id="scene"></canvas>
+    <div id="wishes-layer"></div>
+
+    <div class="overlay">
+        <header class="heading">
+            <h1>Chúc Mừng Năm Mới 2027</h1>
+            <p class="sub">Xuân Đinh Mùi <span>✦</span> Vạn Sự Như Ý <span>✦</span> An Khang Thịnh Vượng</p>
+            <p class="hint">Kéo chuột xoay 3D • Cuộn zoom • Click lên trời bắn pháo hoa</p>
+        </header>
+
+        <div class="couplet left"><span>Vạn sự như ý</span></div>
+        <div class="couplet right"><span>An khang thịnh vượng</span></div>
+
+        <div class="fortune-widget" id="fortuneWidget">
+            <div class="bamboo-tube" id="bambooTube" title="Bấm vào ống tre để lắc quẻ!">
+                <div class="sticks">
+                    <span class="stick s1"></span>
+                    <span class="stick s2"></span>
+                    <span class="stick s3"></span>
+                    <span class="stick s4" id="luckyStick"></span>
+                    <span class="stick s5"></span>
+                </div>
+                <div class="tube-body">
+                    <div class="tube-rim"></div>
+                    <div class="tube-label">GIEO QUẺ<br>2027</div>
+                    <div class="tube-bottom"></div>
+                </div>
+            </div>
+            <button id="shakeBtn" class="shake-btn" type="button">🎋 Lắc Quẻ Đầu Năm</button>
+        </div>
+
+        <div id="fortuneCard" class="fortune-card hidden">
+            <button id="closeCardBtn" class="card-close" title="Thu gọn thẻ quẻ">✕</button>
+            <div class="luck-badge" id="luckLevel">ĐẠI CÁT</div>
+            <h3 class="luck-title" id="luckTitle">QUẺ SỐ 01: MÃ ĐÁO THÀNH CÔNG</h3>
+            <p class="luck-poem" id="luckPoem"></p>
+            <p class="luck-advice" id="luckAdvice"></p>
+        </div>
+
+        <button id="musicBtn" class="music" type="button">
+            <i class="dot"></i>
+            <span id="musicLabel">🔊 Chạm để bật nhạc</span>
+        </button>
+    </div>
+
+    <audio id="bgMusic" src="nhac.mp3" autoplay loop></audio>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
